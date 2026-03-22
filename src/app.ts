@@ -3,10 +3,14 @@ import { LocalProductsRepo } from './db/localProductsRepo.js'
 import { productsRoutes } from './routes/products.js'
 import { ProductsService } from './services/productsService.js'
 
-export function buildApp(): FastifyInstance {
+type BuildAppOpts = {
+  productsService?: ProductsService
+}
+
+export function buildApp(opts: BuildAppOpts = {}): FastifyInstance {
   const app = Fastify({ logger: true })
-  const productsRepo = new LocalProductsRepo()
-  const productsService = new ProductsService(productsRepo)
+  const productsService =
+    opts.productsService ?? new ProductsService(new LocalProductsRepo())
 
   app.get('/api/health', async () => {
     return { ok: true }
