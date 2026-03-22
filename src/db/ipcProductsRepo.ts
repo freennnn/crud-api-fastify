@@ -78,7 +78,10 @@ export class IpcProductsRepo implements ProductsRepo {
     id: string,
     input: ProductCreateInput,
   ): Promise<Product | undefined> {
-    return this.request<Product | undefined>('updateById', { id, input } as any)
+    return this.request<Product | undefined>('updateById', {
+      id,
+      input,
+    } as any)
   }
 
   async deleteById(id: string): Promise<boolean> {
